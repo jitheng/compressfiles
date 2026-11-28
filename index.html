@@ -72,11 +72,11 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "CompressFiles — PDF Compressor",
+      "name": "CompressFiles — PDF &amp; Image Compressor",
       "url": "https://compressfiles.online/",
       "description": "Free online PDF compressor. Reduce PDF file size by up to 90% instantly. No sign-up, no watermarks, no file storage. Works on any device.",
       "applicationCategory": "UtilitiesApplication",
-      "applicationSubCategory": "PDF Tools",
+      "applicationSubCategory": "File Compression Tools",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
       "inLanguage": "en",
@@ -99,7 +99,10 @@
         "No file storage — files deleted immediately after download",
         "No sign-up or account required",
         "Works on iPhone, Android, Mac and PC",
-        "Supports PDF files up to 50 MB"
+        "Supports PDF files up to 50 MB",
+        "Compress JPG, PNG, and WebP images up to 90% size reduction",
+        "Image compression runs in your browser — files never uploaded to any server",
+        "Supports image files up to 50 MB"
       ],
       "screenshot": "https://compressfiles.online/og-image.png",
       "creator": {
@@ -170,6 +173,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Upload your CV or resume PDF to compressfiles.online and select Medium compression. This typically reduces the file to under 1MB while keeping text sharp and readable — ideal for email attachments and job portal uploads. See our guide at compressfiles.online/compress-pdf-for-job-application/."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress JPG, PNG, and WebP images for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CompressFiles compresses JPG, PNG, and WebP images for free with no sign-up. The compression runs entirely in your browser using the Canvas API — your image files are never uploaded to any server. Output is always a compressed JPEG file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my image kept private when I compress it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your image never leaves your device. Unlike PDF compression, which requires server-side processing, image compression on CompressFiles runs 100% locally in your browser. No upload, no server, no data transmission."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What image formats does the image compressor support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The image compressor accepts JPG, PNG, and WebP files up to 50 MB. All output files are saved as compressed JPEG. Three compression levels are available: Low (85% quality, ~70% size reduction), Medium (60% quality, ~85% reduction), and High (35% quality, ~90% reduction)."
           }
         }
       ]
