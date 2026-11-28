@@ -1,9 +1,12 @@
 import React, { useState } from 'react'
 import Compressor from './components/Compressor'
 import ImageCompressor from './components/ImageCompressor'
+import { readPreset } from './utils/presets'
 
 export default function App() {
-  const [activeTool, setActiveTool] = useState('pdf')
+  // Guide pages deep-link here, e.g. /?tool=image or /?tool=pdf&target=500
+  const [preset] = useState(readPreset)
+  const [activeTool, setActiveTool] = useState(preset.tool || 'pdf')
 
   const isPdf   = activeTool === 'pdf'
   const isImage = activeTool === 'image'
@@ -82,8 +85,8 @@ export default function App() {
           )}
         </div>
 
-        {isPdf   && <Compressor />}
-        {isImage && <ImageCompressor />}
+        {isPdf   && <Compressor initialLevel={preset.level} initialTargetKb={preset.targetKb} />}
+        {isImage && <ImageCompressor initialLevel={preset.level} initialTargetKb={preset.targetKb} />}
 
         {/* SEO feature grid */}
         <section className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center" aria-label="Features">
