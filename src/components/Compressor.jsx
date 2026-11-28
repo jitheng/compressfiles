@@ -3,6 +3,9 @@ import DropZone from './DropZone'
 import CompressionLevelPicker from './CompressionLevelPicker'
 import FileSizeDisplay from './FileSizeDisplay'
 import ProgressBar from './ProgressBar'
+import TargetSizePicker from './TargetSizePicker'
+import TargetSizeBadge from './TargetSizeBadge'
+import { levelForTarget } from '../utils/presets'
 import { useCompress } from '../hooks/useCompress'
 import {
   trackFileUploaded,
@@ -11,9 +14,16 @@ import {
   trackDownloadClicked,
 } from '../utils/analytics'
 
-export default function Compressor() {
+export default function Compressor({ initialLevel = null, initialTargetKb = null } = {}) {
   const [file, setFile] = useState(null)
-  const [level, setLevel] = useState('medium')
+  const [level, setLevel] = useState(levelForTarget(initialTargetKb, initialLevel))
+  const [targetKb, setTargetKb] = useState(initialTargetKb)
+
+  // Picking a target nudges the level, unless the user already chose one.
+  const handleTarget = useCallback((kb) => {
+    setTargetKb(kb)
+    setLevel((current) => (kb && kb <= 1024 ? 'high' : current))
+  }, [])
 
   const {
     compress,
@@ -115,6 +125,9 @@ export default function Compressor() {
         <div>
           <p className="text-sm font-semibold text-slate-600 mb-3">Compression level</p>
           <CompressionLevelPicker value={level} onChange={setLevel} disabled={isBusy} />
+          <div className="mt-4">
+            <TargetSizePicker value={targetKb} onChange={handleTarget} disabled={isBusy} />
+          </div>
         </div>
       )}
 
@@ -184,6 +197,23 @@ export default function Compressor() {
 
           {/* Size comparison */}
           <FileSizeDisplay originalSize={originalSize} compressedSize={compressedSize} />
+          <TargetSizeBadge targetKb={targetKb} compressedSize={compressedSize}>
+            {level !== 'high' ? (
+              <button
+                className="btn-secondary px-3 py-1 text-xs"
+                data-testid="try-high-btn"
+                onClick={() => {
+                  setLevel('high')
+                  trackCompressionStarted({ compression_level: 'high', file_size_bytes: file?.size || 0 })
+                  compress(file, 'high')
+                }}
+              >
+                Try High compression
+              </button>
+            ) : (
+              <p className="text-xs">This is the smallest we can make this PDF. Splitting it into parts may help.</p>
+            )}
+          </TargetSizeBadge>
 
           {/* Actions */}
           <div className="flex gap-3">
