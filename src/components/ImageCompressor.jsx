@@ -3,6 +3,8 @@ import ImageDropZone from './ImageDropZone'
 import CompressionLevelPicker from './CompressionLevelPicker'
 import FileSizeDisplay from './FileSizeDisplay'
 import ProgressBar from './ProgressBar'
+import TargetSizePicker from './TargetSizePicker'
+import TargetSizeBadge from './TargetSizeBadge'
 import { useImageCompress } from '../hooks/useImageCompress'
 import {
   trackImageFileUploaded,
@@ -11,9 +13,10 @@ import {
   trackImageDownloadClicked,
 } from '../utils/analytics'
 
-export default function ImageCompressor() {
+export default function ImageCompressor({ initialLevel = null, initialTargetKb = null } = {}) {
   const [file, setFile] = useState(null)
-  const [level, setLevel] = useState('medium')
+  const [level, setLevel] = useState(initialLevel || 'medium')
+  const [targetKb, setTargetKb] = useState(initialTargetKb)
 
   const {
     compress,
@@ -40,8 +43,8 @@ export default function ImageCompressor() {
   const handleCompress = useCallback(() => {
     if (!file) return
     trackImageCompressionStarted({ compression_level: level, file_size_bytes: file.size })
-    compress(file, level)
-  }, [file, level, compress])
+    compress(file, level, targetKb ? targetKb * 1024 : null)
+  }, [file, level, targetKb, compress])
 
   const handleReset = useCallback(() => {
     setFile(null)
@@ -103,6 +106,12 @@ export default function ImageCompressor() {
         <div>
           <p className="text-sm font-semibold text-slate-600 mb-3">Compression level</p>
           <CompressionLevelPicker value={level} onChange={setLevel} disabled={isBusy} />
+          <div className="mt-4">
+            <TargetSizePicker value={targetKb} onChange={setTargetKb} disabled={isBusy} />
+            {targetKb && (
+              <p className="text-xs text-slate-400 mt-1">We'll lower quality, then size, until it fits.</p>
+            )}
+          </div>
         </div>
       )}
 
@@ -172,6 +181,9 @@ export default function ImageCompressor() {
 
           {/* Size comparison */}
           <FileSizeDisplay originalSize={originalSize} compressedSize={compressedSize} />
+          <TargetSizeBadge targetKb={targetKb} compressedSize={compressedSize}>
+            <p className="text-xs">This image can't get that small without losing too much detail. Try a smaller photo or crop it first.</p>
+          </TargetSizeBadge>
 
           {/* Actions */}
           <div className="flex gap-3">
