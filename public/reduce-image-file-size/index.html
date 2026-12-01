@@ -53,10 +53,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How much can I reduce an image file size?",
+        "name": "How much can I reduce an image's file size?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Depending on the compression level: Low reduces by ~70%, Medium by ~85%, and High by ~90%. A 5 MB photo can typically be reduced to under 1 MB on Medium compression."
+          "text": "Phone photos often shrink by 70 to 90%. A 5MB photo usually comes out under 1MB at Medium compression."
         }
       },
       {
@@ -64,7 +64,7 @@
         "name": "Why are image files so large?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Modern smartphone cameras produce images at 4–12 MB by default using minimal in-camera compression. Sharing these files over email or messaging apps that compress images further can reduce quality. Reducing file size with a dedicated compressor gives you control over the quality-to-size tradeoff."
+          "text": "Phone cameras save photos at full resolution with light compression to keep every detail, so a single picture is often 3 to 10MB."
         }
       },
       {
@@ -72,7 +72,23 @@
         "name": "Does reducing image size affect print quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "This tool reduces file size by re-encoding the image as JPEG. For digital use (web, email, messaging), the result is excellent. For large-format printing, use Low compression to preserve the most detail."
+          "text": "For screens, email and chat the result looks great. For large prints, use Low compression to keep the most detail."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between reducing file size and resizing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reducing file size keeps the same width and height and stores the image more efficiently. Resizing makes the picture itself smaller. This tool only resizes when a target size needs it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install anything to reduce image file size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It works in any modern browser on phone or computer. Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device."
         }
       }
     ]
@@ -113,6 +129,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -162,6 +179,20 @@
         <li><strong>Medium compression</strong> — ~85% size reduction. A 5 MB image becomes ~750 KB. Ideal for web and email.</li>
         <li><strong>High compression</strong> — ~90% size reduction. A 5 MB image becomes ~500 KB. Maximum reduction with some quality trade-off.</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>How much can I reduce an image's file size?</h3>
+        <p>Phone photos often shrink by 70 to 90%. A 5MB photo usually comes out under 1MB at Medium compression.</p>
+        <h3>Why are image files so large?</h3>
+        <p>Phone cameras save photos at full resolution with light compression to keep every detail, so a single picture is often 3 to 10MB.</p>
+        <h3>Does reducing image size affect print quality?</h3>
+        <p>For screens, email and chat the result looks great. For large prints, use Low compression to keep the most detail.</p>
+        <h3>What is the difference between reducing file size and resizing?</h3>
+        <p>Reducing file size keeps the same width and height and stores the image more efficiently. Resizing makes the picture itself smaller. This tool only resizes when a target size needs it.</p>
+        <h3>Do I need to install anything to reduce image file size?</h3>
+        <p>No. It works in any modern browser on phone or computer. Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to reduce your image file size?</p>

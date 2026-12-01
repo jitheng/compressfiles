@@ -56,23 +56,39 @@
         "name": "Does compressing an image online reduce quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Quality depends on the compression level. Low (85% JPEG quality) is virtually indistinguishable from the original. Medium (60%) is ideal for web and email — sharp text, good colour fidelity. High (35%) gives maximum file size reduction and is best when size matters most."
+          "text": "Slightly. Low compression looks almost identical to the original, Medium suits most sharing, and High trades visible detail for the smallest file."
         }
       },
       {
         "@type": "Question",
-        "name": "Is it safe to compress images online?",
+        "name": "Is it safe to compress images online here?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "CompressFiles runs all compression locally in your browser using the Canvas API. Your image is never uploaded to any server, making it the most private online image compressor available."
+          "text": "Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the maximum image file size I can compress?",
+        "name": "Which image formats and sizes can I compress?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can compress image files up to 50 MB. JPG, PNG, and WebP formats are supported. Output is always a compressed JPEG file."
+          "text": "JPG, PNG and WebP up to 50MB each. The compressed file is always a JPG."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress an image to a specific size like 100KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pick a target size and the tool finds the best quality that fits, shrinking the dimensions only if quality alone can't get there."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does compressing a photo remove its location data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The compressed JPG doesn't keep the original's metadata, such as camera details and GPS location."
         }
       }
     ]
@@ -113,6 +129,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -162,6 +179,20 @@
         <li><strong>Medium</strong> — 60% JPEG quality, ~85% reduction. Ideal for web, email, and social media sharing.</li>
         <li><strong>High</strong> — 35% JPEG quality, ~90% reduction. Best when file size is critical and some quality loss is acceptable.</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Does compressing an image online reduce quality?</h3>
+        <p>Slightly. Low compression looks almost identical to the original, Medium suits most sharing, and High trades visible detail for the smallest file.</p>
+        <h3>Is it safe to compress images online here?</h3>
+        <p>Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device.</p>
+        <h3>Which image formats and sizes can I compress?</h3>
+        <p>JPG, PNG and WebP up to 50MB each. The compressed file is always a JPG.</p>
+        <h3>Can I compress an image to a specific size like 100KB?</h3>
+        <p>Yes. Pick a target size and the tool finds the best quality that fits, shrinking the dimensions only if quality alone can't get there.</p>
+        <h3>Does compressing a photo remove its location data?</h3>
+        <p>Yes. The compressed JPG doesn't keep the original's metadata, such as camera details and GPS location.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your image?</p>
