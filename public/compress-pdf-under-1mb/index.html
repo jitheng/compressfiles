@@ -64,7 +64,7 @@
         "name": "Will the PDF still be readable after compressing it under 1MB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, on screen it stays easy to read. The compressed PDF saves each page as an image. Text stays easy to read, but you can't select, copy or search it afterwards, and links, form fields, bookmarks and digital signatures don't carry over."
+          "text": "Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
         }
       },
       {
@@ -172,7 +172,7 @@
 
       <h2>Why does PDF file size matter?</h2>
       <p>Most email providers cap attachments at 10–25MB, but many job portals, university portals, and government forms require files under 1MB or even 500KB. A large PDF can also slow down document sharing over WhatsApp or Slack.</p>
-      <p>Our compressor saves each page as a JPEG image at the quality level you choose, so the document stays easy to read on screen at a fraction of the size.</p>
+      <p>Our compressor re-encodes embedded images at a lower JPEG quality without altering text, so the document remains fully readable at any zoom level.</p>
 
       <h2>What compression level should I use?</h2>
       <ul>
@@ -186,7 +186,7 @@
         <h3>How do I compress a PDF to under 1MB?</h3>
         <p>Pick 1 MB in the target size menu, add your PDF and press Compress. The tool starts at High compression and tells you whether the result fits under 1MB.</p>
         <h3>Will the PDF still be readable after compressing it under 1MB?</h3>
-        <p>Yes, on screen it stays easy to read. The compressed PDF saves each page as an image. Text stays easy to read, but you can't select, copy or search it afterwards, and links, form fields, bookmarks and digital signatures don't carry over.</p>
+        <p>Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
         <h3>What if my PDF is still over 1MB after High compression?</h3>
         <p>Remove pages you don't need, split a long PDF into two files, or for a scan, scan it again at 150 dpi in grayscale before compressing.</p>
         <h3>Which forms ask for a PDF under 1MB?</h3>
