@@ -57,15 +57,15 @@
         "name": "Can I compress images on iPhone without downloading an app?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. CompressFiles works in Safari on iPhone without any app installation. Compression runs locally using the Canvas API — your images never leave your device. Open Safari, go to compressfiles.online, tap the Image tab, and compress your photo in seconds."
+          "text": "Yes. Open Safari, go to compressfiles.online, tap the Image tab, choose a photo and compress it. Nothing to install."
         }
       },
       {
         "@type": "Question",
-        "name": "Where does the compressed image go after downloading on iPhone?",
+        "name": "Where does the compressed image go on iPhone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Compressed images are saved to the Downloads folder in the Files app. You can find them by opening Files → On My iPhone → Downloads. From there you can share, AirDrop, or attach them to an email or message."
+          "text": "It saves to the Downloads folder in the Files app. From there you can share it, AirDrop it, or save it to Photos."
         }
       },
       {
@@ -73,7 +73,23 @@
         "name": "Does iPhone have a built-in image compressor?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "iOS does not include a dedicated image size compressor. You can reduce file size when sharing via Mail (which offers \"Actual Size\", \"Large\", \"Medium\", \"Small\" options), but this gives limited control. CompressFiles gives you three precise compression levels and the compressed file is saved directly to your device."
+          "text": "Not as such. Mail offers Small, Medium, Large and Actual Size when you email photos, but there's no way to aim for a specific file size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress HEIC photos from my iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually yes. When you pick a photo from your library in Safari, iPhone normally hands the browser a JPG copy, which the tool can compress."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my iPhone photos uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device."
         }
       }
     ]
@@ -116,6 +132,7 @@
     .tip strong { color: #15803d; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -179,6 +196,20 @@
         <li><strong>Medium</strong> — Recommended for most use cases: email, messaging, sharing. A typical iPhone photo (5–8 MB) compresses to under 500 KB.</li>
         <li><strong>High</strong> — Maximum reduction. Best when you have a strict file size limit.</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Can I compress images on iPhone without downloading an app?</h3>
+        <p>Yes. Open Safari, go to compressfiles.online, tap the Image tab, choose a photo and compress it. Nothing to install.</p>
+        <h3>Where does the compressed image go on iPhone?</h3>
+        <p>It saves to the Downloads folder in the Files app. From there you can share it, AirDrop it, or save it to Photos.</p>
+        <h3>Does iPhone have a built-in image compressor?</h3>
+        <p>Not as such. Mail offers Small, Medium, Large and Actual Size when you email photos, but there's no way to aim for a specific file size.</p>
+        <h3>Can I compress HEIC photos from my iPhone?</h3>
+        <p>Usually yes. When you pick a photo from your library in Safari, iPhone normally hands the browser a JPG copy, which the tool can compress.</p>
+        <h3>Are my iPhone photos uploaded anywhere?</h3>
+        <p>Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Compress your image on iPhone now — free, no app required.</p>

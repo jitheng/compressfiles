@@ -55,23 +55,39 @@
         "name": "Can I compress a PDF to exactly 200KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Exact target sizes depend on the PDF content. High compression typically achieves 85–90% reduction, so a 2MB PDF should compress to around 200–300KB. PDFs with many high-resolution photos may need splitting to reach 200KB."
+          "text": "Not to the exact byte. Choose 200 KB as the target and the tool aims for a file under 200KB, then tells you whether it fits."
         }
       },
       {
         "@type": "Question",
-        "name": "What if the PDF is still over 200KB after High compression?",
+        "name": "Why do so many application forms ask for PDFs under 200KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If the PDF contains many large photographs, try splitting it into sections and compressing each one. You can also try removing unnecessary pages before compressing. Text-only pages compress to just a few kilobytes regardless."
+          "text": "Exam, scholarship and government forms often cap each document at a few hundred KB so that thousands of uploads stay fast on slow connections."
         }
       },
       {
         "@type": "Question",
-        "name": "Will the PDF text be readable after compressing to 200KB?",
+        "name": "Will the text be readable at 200KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Text is never altered during compression — it stays perfectly sharp regardless of compression level. Only embedded images are re-encoded at lower quality. Even at High compression, documents remain fully readable."
+          "text": "For a page or two, usually yes. High compression is tuned for screens, so zoom in on the result and check small print before you upload it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my PDF is still over 200KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload only the pages the form asks for, split the PDF, or rescan it in grayscale at 150 dpi. Fewer pages is the quickest way to get under 200KB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my file safe when I compress it to 200KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -116,6 +132,7 @@
     td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; color: #475569; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -186,11 +203,19 @@
         <li>If it's a scanned document, rescan at 150 DPI instead of 300 DPI</li>
       </ul>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Will my PDF text still be readable at 200KB?</h3>
-      <p>Yes. Text is never re-encoded and remains perfectly sharp at any zoom level. Only embedded images are re-compressed. Even after High compression, documents remain fully legible.</p>
-      <h3>Is my file safe during compression?</h3>
-      <p>Files are processed in memory on a secure server and deleted immediately after you download them. Nothing is stored, logged, or accessible by anyone other than you.</p>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Can I compress a PDF to exactly 200KB?</h3>
+        <p>Not to the exact byte. Choose 200 KB as the target and the tool aims for a file under 200KB, then tells you whether it fits.</p>
+        <h3>Why do so many application forms ask for PDFs under 200KB?</h3>
+        <p>Exam, scholarship and government forms often cap each document at a few hundred KB so that thousands of uploads stay fast on slow connections.</p>
+        <h3>Will the text be readable at 200KB?</h3>
+        <p>For a page or two, usually yes. High compression is tuned for screens, so zoom in on the result and check small print before you upload it.</p>
+        <h3>What if my PDF is still over 200KB?</h3>
+        <p>Upload only the pages the form asks for, split the PDF, or rescan it in grayscale at 150 dpi. Fewer pages is the quickest way to get under 200KB.</p>
+        <h3>Is my file safe when I compress it to 200KB?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your PDF to 200KB?</p>
