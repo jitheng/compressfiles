@@ -13,7 +13,13 @@
  *   Uses -dPDFSETTINGS to re-encode images at reduced DPI via native binary.
  *   Typical reduction: 50–90%.  NOT available on standard Vercel runtimes.
  *
- * Engine 2 — MuPDF WASM re-render (always available, no binary dependencies)
+ * Engine 2 — MuPDF WASM image recompression (default on Vercel)
+ *   Re-encodes each large embedded image as a smaller JPEG and leaves
+ *   everything else alone, so text stays selectable and searchable and links,
+ *   form fields and bookmarks survive. A PDF that is mostly text barely
+ *   shrinks, and the safety rule below then returns the original.
+ *
+ * Engine 3 — MuPDF WASM re-render (fallback if engine 2 throws)
  *   Pipeline per page:
  *     1. Render page → RGB Pixmap at target render scale
  *     2. Encode Pixmap → JPEG at target quality (asJPEG)
@@ -101,10 +107,12 @@ const execFileAsync = promisify(execFile)
 // ─── compression level configs ────────────────────────────────────────────────
 
 const LEVEL_CONFIG = {
-  //          JPEG quality  render scale  GS PDFSETTINGS
-  low:    { quality: 85,  scale: 1.5,  gsSetting: '/printer' },
-  medium: { quality: 60,  scale: 1.2,  gsSetting: '/ebook'   },
-  high:   { quality: 35,  scale: 1.0,  gsSetting: '/screen'  },
+  //          JPEG quality  render scale  longest image side  GS PDFSETTINGS
+  // maxSide keeps a full-page scan at about the resolution the re-render
+  // engine used (A4 at 1.5x / 1.2x / 1.0x), so file sizes stay comparable.
+  low:    { quality: 85,  scale: 1.5,  maxSide: 1300, gsSetting: '/printer' },
+  medium: { quality: 60,  scale: 1.2,  maxSide: 1050, gsSetting: '/ebook'   },
+  high:   { quality: 35,  scale: 1.0,  maxSide: 850,  gsSetting: '/screen'  },
 }
 
 // GS search paths (macOS Homebrew + standard Linux)
@@ -163,6 +171,87 @@ async function compressWithGhostscript(gs, inputBuffer, level) {
     try { unlinkSync(inPath)  } catch (_) {}
     try { unlinkSync(outPath) } catch (_) {}
   }
+}
+
+// Embedded images smaller than this are left alone: little to gain.
+const MIN_IMAGE_BYTES = 20 * 1024
+
+const isName = (obj, name) => obj.isName() && obj.asName() === name
+
+/**
+ * MuPDF WASM image recompression.
+ *
+ * Walks every object in the PDF, and for each large raster image draws it at
+ * no more than `maxSide` pixels on its longest side, encodes it as JPEG at the
+ * level's quality, and writes it back into the same object. Text, fonts,
+ * vector graphics, links, form fields and bookmarks are not touched.
+ *
+ * Skipped: image masks, images with a soft or hard mask (redrawing them would
+ * bake the mask in twice), 1-bit images such as fax scans (JPEG would blur
+ * them), and images where the JPEG would not save at least 10%.
+ *
+ * Key API notes (MuPDF 1.27):
+ *   - newIndirect(i) is the object reference; call isStream()/get()/put()/
+ *     writeRawStream() on the reference, not on resolve()
+ *   - DrawDevice.fillImage maps the unit square to the image, so the matrix
+ *     [w, 0, 0, h, 0, 0] draws it upright onto a w x h pixmap
+ */
+export function compressImagesWithMuPDF(inputBuffer, level) {
+  const { quality, maxSide } = LEVEL_CONFIG[level]
+  const doc = mupdf.Document.openDocument(new Uint8Array(inputBuffer), 'application/pdf')
+  const pdf = doc.asPDF()
+  if (!pdf) throw new Error('Not a PDF document')
+
+  let replaced = 0
+  const count = pdf.countObjects()
+  for (let i = 1; i < count; i++) {
+    const ref = pdf.newIndirect(i)
+    if (!ref.isStream()) continue
+    if (!isName(ref.get('Subtype'), 'Image')) continue
+    const imageMask = ref.get('ImageMask')
+    if (imageMask.isBoolean() && imageMask.asBoolean()) continue
+    if (!ref.get('SMask').isNull() || !ref.get('Mask').isNull()) continue
+    const bpc = ref.get('BitsPerComponent')
+    if (bpc.isNumber() && bpc.asNumber() < 8) continue
+
+    const oldLength = ref.readRawStream().length
+    if (oldLength < MIN_IMAGE_BYTES) continue
+
+    let image
+    try { image = pdf.loadImage(ref) } catch (_) { continue }
+
+    const iw = image.getWidth()
+    const ih = image.getHeight()
+    const k = Math.min(1, maxSide / Math.max(iw, ih))
+    const w = Math.max(1, Math.round(iw * k))
+    const h = Math.max(1, Math.round(ih * k))
+    const cs = image.getColorSpace()
+    const gray = !!(cs && cs.isGray())
+    const outCs = gray ? mupdf.ColorSpace.DeviceGray : mupdf.ColorSpace.DeviceRGB
+
+    const pix = new mupdf.Pixmap(outCs, [0, 0, w, h], false)
+    pix.clear(255)
+    const dev = new mupdf.DrawDevice(mupdf.Matrix.identity, pix)
+    dev.fillImage(image, [w, 0, 0, h, 0, 0], 1)
+    dev.close()
+    const jpeg = pix.asJPEG(quality, false)
+    pix.destroy && pix.destroy()
+
+    if (jpeg.length >= oldLength * 0.9) continue
+
+    ref.writeRawStream(jpeg)
+    ref.put('Filter', pdf.newName('DCTDecode'))
+    ref.delete('DecodeParms')
+    ref.delete('Decode')
+    ref.put('Width', w)
+    ref.put('Height', h)
+    ref.put('BitsPerComponent', 8)
+    ref.put('ColorSpace', pdf.newName(gray ? 'DeviceGray' : 'DeviceRGB'))
+    replaced++
+  }
+
+  const out = pdf.saveToBuffer('garbage=compact,compress')
+  return { buffer: Buffer.from(out.asUint8Array()), replaced }
 }
 
 /**
@@ -324,9 +413,18 @@ export default async function handler(req, res) {
       compressedBuffer = await compressWithGhostscript(gs, inputBuffer, level)
       engine = 'ghostscript'
     } else {
-      console.log(`[compress] Using MuPDF WASM`)
-      compressedBuffer = compressWithMuPDF(inputBuffer, level)
-      engine = 'mupdf'
+      try {
+        const result = compressImagesWithMuPDF(inputBuffer, level)
+        compressedBuffer = result.buffer
+        engine = 'mupdf-images'
+        console.log(`[compress] Recompressed ${result.replaced} images, text kept`)
+      } catch (err) {
+        // Unusual PDFs the image walk can't handle still get compressed,
+        // the old way, rather than failing outright.
+        console.log(`[compress] Image recompression failed (${err.message}); re-rendering pages`)
+        compressedBuffer = compressWithMuPDF(inputBuffer, level)
+        engine = 'mupdf'
+      }
     }
     console.log(`[compress] Output: ${compressedBuffer.length} bytes (engine: ${engine})`)
 
