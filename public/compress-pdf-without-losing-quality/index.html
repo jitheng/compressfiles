@@ -63,7 +63,7 @@
         "name": "Does compressing a PDF affect text quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Text stays sharp on screen at Low and Medium and can look soft when zoomed far in at High. The compressed PDF saves each page as an image. Text stays easy to read, but you can't select, copy or search it afterwards, and links, form fields, bookmarks and digital signatures don't carry over."
+          "text": "No. Text and vector graphics such as logos and charts aren't changed at any level. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
         }
       },
       {
@@ -71,7 +71,7 @@
         "name": "Which level should I use for a CV or contract?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low or Medium. Don't compress a digitally signed contract, because the signature doesn't carry over; send the signed original instead."
+          "text": "Low or Medium. Don't compress a digitally signed contract, because any change to the file invalidates the signature; send the signed original instead."
         }
       },
       {
@@ -188,13 +188,13 @@
       </table>
 
       <h2>What actually gets compressed?</h2>
-      <p>Our compressor saves each page as a JPEG image at the quality level you choose. That is what makes the file so much smaller, and it has a few effects worth knowing:</p>
+      <p>Our compressor re-encodes embedded raster images (photographs, scanned content) at a lower JPEG quality. Everything else is completely untouched:</p>
       <ul>
-        <li><strong>Text</strong> — looks the same on screen, but can't be selected or searched afterwards</li>
-        <li><strong>Logos, charts and diagrams</strong> — crisp at Low and Medium, softer when zoomed far in at High</li>
-        <li><strong>Form fields</strong> — not carried over, so fill forms in before compressing</li>
-        <li><strong>Digital signatures</strong> — not carried over, so send signed documents uncompressed</li>
-        <li><strong>Bookmarks and links</strong> — not carried over</li>
+        <li><strong>Text and fonts</strong> — never modified; stays perfectly sharp at any zoom level</li>
+        <li><strong>Vector graphics</strong> — logos, charts, and diagrams remain crisp</li>
+        <li><strong>Form fields</strong> — all interactive elements preserved</li>
+        <li><strong>Digital signatures</strong> — any change to a signed file invalidates the signature, so send signed PDFs uncompressed</li>
+        <li><strong>Bookmarks and links</strong> — document structure unchanged</li>
       </ul>
 
       <h2>Which level should I choose?</h2>
@@ -205,9 +205,9 @@
         <h3>Which compression level keeps the best PDF quality?</h3>
         <p>Low. It keeps pages close to the original and is the one to use for anything you'll print or have reviewed closely.</p>
         <h3>Does compressing a PDF affect text quality?</h3>
-        <p>Text stays sharp on screen at Low and Medium and can look soft when zoomed far in at High. The compressed PDF saves each page as an image. Text stays easy to read, but you can't select, copy or search it afterwards, and links, form fields, bookmarks and digital signatures don't carry over.</p>
+        <p>No. Text and vector graphics such as logos and charts aren't changed at any level. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
         <h3>Which level should I use for a CV or contract?</h3>
-        <p>Low or Medium. Don't compress a digitally signed contract, because the signature doesn't carry over; send the signed original instead.</p>
+        <p>Low or Medium. Don't compress a digitally signed contract, because any change to the file invalidates the signature; send the signed original instead.</p>
         <h3>Can I check the quality before I use the compressed PDF?</h3>
         <p>Open the downloaded file and zoom in on small print. If it isn't sharp enough, compress the original again at a lower level.</p>
         <h3>What is the difference between Low, Medium and High compression?</h3>

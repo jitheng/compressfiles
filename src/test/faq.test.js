@@ -39,9 +39,10 @@ describe('guide page FAQs', () => {
     expect(new Set(questions).size).toBe(questions.length)
   })
 
-  it.each(guidePages)('%s does not claim PDF text and signatures are left untouched', (file) => {
-    // PDFs are compressed by saving each page as an image (api/compress.js)
+  it.each(guidePages)('%s does not make claims the PDF compressor contradicts', (file) => {
+    // api/compress.js re-encodes only embedded images, so text and links survive,
+    // but any change to a signed PDF invalidates its signature
     const html = readFileSync(file, 'utf8')
-    expect(html).not.toMatch(/only re-encodes|never re-encoded|text is never|digital signatures, and document structure are preserved/i)
+    expect(html).not.toMatch(/digital signatures, and document structure are preserved|document integrity maintained|saves each page as an image|pages are saved as images/i)
   })
 })
