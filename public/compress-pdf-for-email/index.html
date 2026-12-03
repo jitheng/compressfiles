@@ -52,26 +52,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is the compressed PDF safe to email?",
+        "name": "What are the attachment size limits for Gmail and Outlook?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Files are processed in memory on a secure server and deleted immediately after download. No file data is retained, logged, or shared with third parties. Compressed PDFs open normally in all email clients and PDF readers."
+          "text": "Gmail and Yahoo Mail allow 25MB per email and Outlook.com allows 20MB. Many company mail servers set 10MB or less, so smaller is safer."
         }
       },
       {
         "@type": "Question",
-        "name": "Which compression level should I use for email attachments?",
+        "name": "Which compression level should I use for an email attachment?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Medium compression is best for most email use cases — it keeps document text razor-sharp while reducing file size by around 80%. Use High compression only when you need to meet a strict size limit such as under 500KB."
+          "text": "Medium suits most emails. Use High only when you must meet a strict limit, such as a form that has to arrive under 500KB."
         }
       },
       {
         "@type": "Question",
-        "name": "What are the email attachment size limits?",
+        "name": "Why does my email say the attachment is too large when the PDF is under the limit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Gmail allows 25MB, Outlook and Hotmail allow 20MB, Yahoo Mail allows 25MB, and Apple Mail allows 20MB. Corporate email servers often limit attachments to 10MB or less. Keeping PDFs under 1MB ensures reliable delivery on all providers."
+          "text": "Email encoding adds about a third to every attachment, so a 20MB PDF can count as nearly 27MB. Aim well under the stated limit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the person I email be able to open the compressed PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It's a standard PDF that opens in Gmail, Outlook, Apple Mail and any PDF reader. Text stays selectable and links still work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to compress a confidential PDF before emailing it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -112,6 +128,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -172,7 +189,21 @@
       </ul>
 
       <h2>Is the compressed PDF safe to email?</h2>
-      <p>Yes. Files are processed in memory on a secure server and deleted immediately after download. The PDF is not stored, logged, or accessible by anyone other than you. Compressed PDFs open normally in all email clients and PDF readers.</p>
+      <p>Yes. Your PDF is sent over an encrypted connection, compressed on our server and deleted as soon as compression finishes. Compressed PDFs open normally in all email clients and PDF readers.</p>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>What are the attachment size limits for Gmail and Outlook?</h3>
+        <p>Gmail and Yahoo Mail allow 25MB per email and Outlook.com allows 20MB. Many company mail servers set 10MB or less, so smaller is safer.</p>
+        <h3>Which compression level should I use for an email attachment?</h3>
+        <p>Medium suits most emails. Use High only when you must meet a strict limit, such as a form that has to arrive under 500KB.</p>
+        <h3>Why does my email say the attachment is too large when the PDF is under the limit?</h3>
+        <p>Email encoding adds about a third to every attachment, so a 20MB PDF can count as nearly 27MB. Aim well under the stated limit.</p>
+        <h3>Will the person I email be able to open the compressed PDF?</h3>
+        <p>Yes. It's a standard PDF that opens in Gmail, Outlook, Apple Mail and any PDF reader. Text stays selectable and links still work.</p>
+        <h3>Is it safe to compress a confidential PDF before emailing it?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your PDF attachment?</p>

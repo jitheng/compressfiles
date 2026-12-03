@@ -53,18 +53,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Will the PDF still be readable after compression?",
+        "name": "How do I compress a PDF to under 1MB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Text is never re-encoded and stays perfectly sharp at any zoom level. Only embedded images are re-compressed at a lower JPEG quality."
+          "text": "Pick 1 MB in the target size menu, add your PDF and press Compress. The tool starts at High compression and tells you whether the result fits under 1MB."
         }
       },
       {
         "@type": "Question",
-        "name": "Is my PDF file kept private?",
+        "name": "Will the PDF still be readable after compressing it under 1MB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Files are processed in memory and deleted from the server immediately after download. Nothing is stored."
+          "text": "Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
         }
       },
       {
@@ -72,7 +72,23 @@
         "name": "What if my PDF is still over 1MB after High compression?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If the PDF contains very high-resolution images or is already lightly compressed, try splitting it into separate pages before compressing each section individually."
+          "text": "Remove pages you don't need, split a long PDF into two files, or for a scan, scan it again at 150 dpi in grayscale before compressing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which forms ask for a PDF under 1MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many university, job and government portals cap each upload at 1MB. Some count 1MB as 1,000KB, so aim a little below the limit to be safe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my PDF kept private when I compress it under 1MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -113,6 +129,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -164,13 +181,19 @@
         <li><strong>Low</strong> — Near-original quality. Best for print or when quality is critical.</li>
       </ul>
 
-      <h2>Frequently asked questions</h2>
-      <h3 style="font-size:1rem; font-weight:600; margin-top:1rem;">Will the PDF still be readable after compression?</h3>
-      <p>Yes. Text is never re-encoded and stays perfectly sharp at any zoom level. Only embedded images are re-compressed at a lower JPEG quality.</p>
-      <h3 style="font-size:1rem; font-weight:600; margin-top:1rem;">Is my file kept private?</h3>
-      <p>Absolutely. Files are processed in memory and deleted from the server immediately after download. Nothing is stored.</p>
-      <h3 style="font-size:1rem; font-weight:600; margin-top:1rem;">What if my PDF is still over 1MB after High compression?</h3>
-      <p>If the PDF contains very high-resolution images or is already lightly compressed, try splitting it into separate pages before compressing each section individually.</p>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>How do I compress a PDF to under 1MB?</h3>
+        <p>Pick 1 MB in the target size menu, add your PDF and press Compress. The tool starts at High compression and tells you whether the result fits under 1MB.</p>
+        <h3>Will the PDF still be readable after compressing it under 1MB?</h3>
+        <p>Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
+        <h3>What if my PDF is still over 1MB after High compression?</h3>
+        <p>Remove pages you don't need, split a long PDF into two files, or for a scan, scan it again at 150 dpi in grayscale before compressing.</p>
+        <h3>Which forms ask for a PDF under 1MB?</h3>
+        <p>Many university, job and government portals cap each upload at 1MB. Some count 1MB as 1,000KB, so aim a little below the limit to be safe.</p>
+        <h3>Is my PDF kept private when I compress it under 1MB?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your PDF under 1MB?</p>

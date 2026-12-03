@@ -52,10 +52,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is it safe to compress a PDF?",
+        "name": "Which compression level gets a PDF under 2MB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The compression process only re-encodes embedded images. All text, fonts, form fields, digital signatures, and document structure are preserved. The compressed PDF opens normally in all PDF readers including Adobe Acrobat, Preview, and browser viewers."
+          "text": "Medium is usually enough. Choose 2 MB as the target and the tool picks Medium for you and shows whether the file fits; if not, try High."
         }
       },
       {
@@ -63,15 +63,31 @@
         "name": "When do I need a PDF under 2MB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A 2MB limit is common for email inboxes, document management systems like SharePoint and Confluence, client portals, CRM systems, and WhatsApp file sharing. Files over 2MB also take noticeably longer to load on mobile data."
+          "text": "Some client portals, CRMs and online forms cap uploads at 2MB, and smaller files send much faster over chat apps and mobile data."
         }
       },
       {
         "@type": "Question",
-        "name": "What compression level should I use to get under 2MB?",
+        "name": "Does compressing to 2MB change anything besides the size?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Medium compression is recommended — it achieves 70–85% file size reduction and brings most PDFs well under 2MB. For a 10MB PDF, Medium compression typically results in around 1.5MB."
+          "text": "Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will a PDF compressed under 2MB still print well?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Medium looks good on screen. If you plan to print, use Low compression and check that the result still fits under 2MB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to compress a PDF under 2MB online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy. If compressing would make the file bigger, you get the original back."
         }
       }
     ]
@@ -115,6 +131,7 @@
     td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; color: #475569; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -179,7 +196,21 @@
       </ul>
 
       <h2>Is it safe to compress a PDF?</h2>
-      <p>Yes. The compression process only re-encodes embedded images. All text, fonts, form fields, digital signatures, and document structure are preserved. The compressed PDF opens normally in all PDF readers including Adobe Acrobat, Preview, and browser viewers.</p>
+      <p>Yes. The compression process only re-encodes embedded images. All text, fonts, links and form fields are kept. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed. The compressed PDF opens normally in all PDF readers including Adobe Acrobat, Preview, and browser viewers.</p>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Which compression level gets a PDF under 2MB?</h3>
+        <p>Medium is usually enough. Choose 2 MB as the target and the tool picks Medium for you and shows whether the file fits; if not, try High.</p>
+        <h3>When do I need a PDF under 2MB?</h3>
+        <p>Some client portals, CRMs and online forms cap uploads at 2MB, and smaller files send much faster over chat apps and mobile data.</p>
+        <h3>Does compressing to 2MB change anything besides the size?</h3>
+        <p>Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
+        <h3>Will a PDF compressed under 2MB still print well?</h3>
+        <p>Medium looks good on screen. If you plan to print, use Low compression and check that the result still fits under 2MB.</p>
+        <h3>Is it safe to compress a PDF under 2MB online?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy. If compressing would make the file bigger, you get the original back.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Compress your PDF under 2MB now — takes less than 60 seconds.</p>

@@ -56,23 +56,39 @@
         "name": "Which compression level preserves the best image quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low compression uses 85% JPEG quality — the same setting used by professional tools like Photoshop's \"Save for Web\". At this level, the quality loss is invisible at normal screen sizes, while the file size is reduced by approximately 70%."
+          "text": "Low. It saves at 85% JPG quality, which is very hard to tell apart from the original and still makes the file far smaller."
         }
       },
       {
         "@type": "Question",
-        "name": "Will compressing an image affect text readability?",
+        "name": "Will compression affect text in screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At Low compression (85% JPEG quality), text within images remains sharp and legible. Medium compression (60%) may introduce slight softness around high-contrast edges. High compression (35%) is not recommended for images with small text."
+          "text": "At Low and Medium, text stays readable. High can blur small text, so check the result before sharing."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the difference between Low, Medium, and High compression?",
+        "name": "How do Low, Medium and High compression differ for photos?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low uses 85% JPEG quality for ~70% size reduction. Medium uses 60% JPEG quality for ~85% reduction. High uses 35% JPEG quality for ~90% reduction. The Canvas API re-encoding produces results comparable to Photoshop at equivalent quality values."
+          "text": "Low saves at 85% JPG quality, Medium at 60% and High at 35%. Lower quality means a smaller file and more visible loss of detail."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress an image with no quality loss at all?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not with JPG, which always drops some detail. Low compression keeps that loss too small to notice in normal viewing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does compression change the image dimensions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, unless you set a target size that quality alone can't reach. Then the tool also scales the image down to fit."
         }
       }
     ]
@@ -116,6 +132,7 @@
     td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; color: #475569; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -177,6 +194,20 @@
         <li><strong>Medium (60%):</strong> Email attachments, social media, website thumbnails</li>
         <li><strong>High (35%):</strong> File size limits on upload portals, maximum storage efficiency</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Which compression level preserves the best image quality?</h3>
+        <p>Low. It saves at 85% JPG quality, which is very hard to tell apart from the original and still makes the file far smaller.</p>
+        <h3>Will compression affect text in screenshots?</h3>
+        <p>At Low and Medium, text stays readable. High can blur small text, so check the result before sharing.</p>
+        <h3>How do Low, Medium and High compression differ for photos?</h3>
+        <p>Low saves at 85% JPG quality, Medium at 60% and High at 35%. Lower quality means a smaller file and more visible loss of detail.</p>
+        <h3>Can I compress an image with no quality loss at all?</h3>
+        <p>Not with JPG, which always drops some detail. Low compression keeps that loss too small to notice in normal viewing.</p>
+        <h3>Does compression change the image dimensions?</h3>
+        <p>No, unless you set a target size that quality alone can't reach. Then the tool also scales the image down to fit.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Compress your image while keeping quality — free and instant.</p>

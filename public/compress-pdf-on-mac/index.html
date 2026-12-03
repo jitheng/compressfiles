@@ -56,7 +56,7 @@
         "name": "Is Preview a good PDF compressor on Mac?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Preview's 'Reduce File Size' filter can actually increase file size for already-optimised PDFs, and it applies a fixed aggressive compression with no quality control. For reliable, predictable compression with quality options, a dedicated online tool gives far better results."
+          "text": "Preview's Reduce File Size filter uses one fixed setting with no quality control, and it can make some PDFs bigger. An online compressor gives you three levels and a target size."
         }
       },
       {
@@ -64,15 +64,31 @@
         "name": "How do I compress a PDF on Mac without Preview?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Open Safari or Chrome on your Mac, go to compressfiles.online, drag your PDF into the upload area, choose your compression level, and click Compress PDF. The compressed file downloads directly to your Mac — no software installation needed."
+          "text": "Open Safari, Chrome or Firefox, go to compressfiles.online, drag your PDF in from Finder, pick a level and press Compress. The result saves to your Downloads folder."
         }
       },
       {
         "@type": "Question",
-        "name": "Does macOS have a built-in PDF compressor?",
+        "name": "Does drag and drop work from Finder?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "macOS Preview has a 'Reduce File Size' export option but it applies a single fixed compression setting with no control over quality level. It can also paradoxically increase file size for some PDFs. A free online compressor gives you more control and more consistent results."
+          "text": "Yes. Drag the PDF from any Finder window straight onto the upload area."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will text stay selectable after compressing a PDF on Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files private when compressing on Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -117,6 +133,7 @@
     td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; color: #475569; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -179,11 +196,19 @@
       <h2>Compress PDF on Mac with Adobe Acrobat</h2>
       <p>Adobe Acrobat Pro has a "Reduce File Size" and "Optimize PDF" feature with full control. However, it requires a paid subscription (around $20/month). For occasional use, a free online compressor achieves comparable results without the cost.</p>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Does drag and drop work from Finder?</h3>
-      <p>Yes. You can drag a PDF directly from a Finder window into the upload area on compressfiles.online in any browser on Mac. This is the fastest way to select your file.</p>
-      <h3>Are my files private when compressing on Mac?</h3>
-      <p>Yes. Files are uploaded over HTTPS, processed in memory, and deleted immediately after you download the result. Nothing is retained on the server.</p>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Is Preview a good PDF compressor on Mac?</h3>
+        <p>Preview's Reduce File Size filter uses one fixed setting with no quality control, and it can make some PDFs bigger. An online compressor gives you three levels and a target size.</p>
+        <h3>How do I compress a PDF on Mac without Preview?</h3>
+        <p>Open Safari, Chrome or Firefox, go to compressfiles.online, drag your PDF in from Finder, pick a level and press Compress. The result saves to your Downloads folder.</p>
+        <h3>Does drag and drop work from Finder?</h3>
+        <p>Yes. Drag the PDF from any Finder window straight onto the upload area.</p>
+        <h3>Will text stay selectable after compressing a PDF on Mac?</h3>
+        <p>Yes. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
+        <h3>Are my files private when compressing on Mac?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Better than Preview — compress your PDF on Mac for free.</p>
