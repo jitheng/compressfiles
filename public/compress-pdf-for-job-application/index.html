@@ -52,26 +52,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Does compression affect my CV text quality?",
+        "name": "What file size should my CV PDF be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The compressor only re-encodes embedded images such as a headshot or logo. All text, fonts, and vector graphics are completely untouched and remain perfectly sharp. Recruiters and ATS systems can still search, copy, and parse text from the compressed PDF."
+          "text": "Under 1MB is accepted almost everywhere. Job portals often cap uploads at 2 to 5MB, so check the limit on the application form."
         }
       },
       {
         "@type": "Question",
-        "name": "What compression level should I use for a resume PDF?",
+        "name": "Will an applicant tracking system still read my compressed CV?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Medium compression is recommended for most CVs — it reduces file size by around 80% while keeping quality high. Use High compression only if you have a photo-heavy CV and need to get under 500KB."
+          "text": "Yes. Only images such as a profile photo are compressed. Your text stays real text, so tracking systems can read and search it as they would the original. A CV scanned from paper has no text layer to begin with, so export it from Word or Google Docs instead."
         }
       },
       {
         "@type": "Question",
-        "name": "Why should I compress my PDF before applying for jobs?",
+        "name": "Will the links in my CV still work after compressing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Many ATS systems like Workday, Taleo, and Greenhouse cap uploads at 2–5MB. Some corporate email servers block attachments over 10MB. A smaller PDF also loads faster for recruiters previewing your CV online and sends instantly over WhatsApp or Telegram."
+          "text": "Yes. Links to LinkedIn, a portfolio or your email address stay clickable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my CV PDF so large?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's usually a profile photo or a design exported at print resolution from Canva or Word. A smaller photo, or exporting for screen, often fixes it at the source."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my CV kept private when I compress it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -114,6 +130,7 @@
     .tip strong { color: #15803d; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -175,6 +192,20 @@
         <li><strong>High</strong> — Use only if you have a photo-heavy CV and need to get under 500KB.</li>
         <li><strong>Low</strong> — Near-original quality; minimal size reduction. Not usually needed for job applications.</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>What file size should my CV PDF be?</h3>
+        <p>Under 1MB is accepted almost everywhere. Job portals often cap uploads at 2 to 5MB, so check the limit on the application form.</p>
+        <h3>Will an applicant tracking system still read my compressed CV?</h3>
+        <p>Yes. Only images such as a profile photo are compressed. Your text stays real text, so tracking systems can read and search it as they would the original. A CV scanned from paper has no text layer to begin with, so export it from Word or Google Docs instead.</p>
+        <h3>Will the links in my CV still work after compressing?</h3>
+        <p>Yes. Links to LinkedIn, a portfolio or your email address stay clickable.</p>
+        <h3>Why is my CV PDF so large?</h3>
+        <p>It's usually a profile photo or a design exported at print resolution from Canva or Word. A smaller photo, or exporting for screen, often fixes it at the source.</p>
+        <h3>Is my CV kept private when I compress it?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your resume PDF for job applications?</p>

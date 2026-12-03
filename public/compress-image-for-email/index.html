@@ -56,7 +56,31 @@
         "name": "What compression level is best for email images?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Medium compression (60% JPEG quality) is ideal for email. It reduces a typical 5 MB smartphone photo to under 500 KB while keeping colours accurate and text readable. Use Low if you need the highest possible image quality."
+          "text": "Medium. A typical phone photo comes out well under 1MB and still looks good on any screen. Use Low if the recipient may print it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How small should a photo be for email?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under about 1MB each lets you attach several photos to one email and stay well within Gmail's 25MB and Outlook.com's 20MB limits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compress several photos for one email?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool compresses one image at a time. Compress each photo, then attach them all to the same email."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do email providers limit attachment size?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To keep mail servers and inboxes fast. Smaller attachments also send and open more quickly, especially on phones."
         }
       },
       {
@@ -64,15 +88,7 @@
         "name": "Is it safe to compress photos before emailing them?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. CompressFiles compresses your photos entirely in your browser — they are never uploaded to any server. Your images stay private on your device throughout the compression process."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why do email providers have attachment size limits?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Gmail, Outlook, and Yahoo limit attachments to 20–25 MB to manage server load and inbox storage. Compressing images before attaching them ensures reliable delivery, faster sending, and compatibility with stricter corporate email systems."
+          "text": "Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device."
         }
       }
     ]
@@ -113,6 +129,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -168,6 +185,20 @@
         <li><strong>High</strong> — Best when you need the smallest possible file. Some quality reduction but the image remains clear.</li>
         <li><strong>Low</strong> — Near-original quality with modest reduction. Use when the recipient will print the photo.</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>What compression level is best for email images?</h3>
+        <p>Medium. A typical phone photo comes out well under 1MB and still looks good on any screen. Use Low if the recipient may print it.</p>
+        <h3>How small should a photo be for email?</h3>
+        <p>Under about 1MB each lets you attach several photos to one email and stay well within Gmail's 25MB and Outlook.com's 20MB limits.</p>
+        <h3>Can I compress several photos for one email?</h3>
+        <p>The tool compresses one image at a time. Compress each photo, then attach them all to the same email.</p>
+        <h3>Why do email providers limit attachment size?</h3>
+        <p>To keep mail servers and inboxes fast. Smaller attachments also send and open more quickly, especially on phones.</p>
+        <h3>Is it safe to compress photos before emailing them?</h3>
+        <p>Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your image attachment?</p>

@@ -52,10 +52,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How much can I reduce a PDF file size?",
+        "name": "How much can I reduce a PDF's file size?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Typical reductions are 60–70% with Low compression, 75–85% with Medium, and 85–90% with High compression. Results depend on content — PDFs with many embedded images compress the most; text-only PDFs are already small."
+          "text": "Scans and image-heavy PDFs often shrink by 70 to 90%. A PDF of mostly typed text is usually small already and may not shrink; if it would grow, you get the original back."
         }
       },
       {
@@ -63,7 +63,7 @@
         "name": "Why is my PDF file so large?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFs are large mainly because of embedded images. Every photograph or scanned page stored at high resolution can add several megabytes. Compressing re-encodes those images at a lower quality, dramatically reducing the file size."
+          "text": "Almost always images: full-resolution photos or scanned pages. One 300 dpi scan of an A4 page can be 1 to 2MB on its own."
         }
       },
       {
@@ -71,7 +71,23 @@
         "name": "Does reducing PDF file size affect quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low and Medium compression preserve near-original quality — text and vector graphics are never altered. High compression reduces image quality visibly under close inspection but keeps all text perfectly sharp. Choose your level based on how the document will be used."
+          "text": "Only for images: Low keeps them close to the original and High is tuned for screens. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to reduce a PDF's size online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the largest PDF I can reduce?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Up to 50MB per file. For bigger files, split the PDF first and compress each part."
         }
       }
     ]
@@ -113,6 +129,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -175,13 +192,21 @@
       <p>For most users, an online compressor is the quickest and most effective option — especially on mobile where desktop software isn't available.</p>
 
       <h2>How much can file size be reduced?</h2>
-      <p>It depends on the content. Image-heavy PDFs (scanned documents, brochures, presentations) typically compress by 80–90%. Text-only documents (reports, contracts) may already be small and compress by 40–60%. A 20MB scanned document can routinely compress to under 2MB.</p>
+      <p>It depends on the content. Image-heavy PDFs (scanned documents, brochures, presentations) typically compress by 80–90%. Text-only documents (reports, contracts) are usually small already and may not shrink; if compressing would make one bigger, you get the original back. A 20MB scanned document can routinely compress to under 2MB.</p>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Is it safe to compress a PDF online?</h3>
-      <p>Yes. CompressFiles processes files in memory on a secure server and deletes them immediately after download. Files are never stored, shared, or accessible by anyone other than you.</p>
-      <h3>What is the maximum PDF size I can reduce?</h3>
-      <p>CompressFiles supports PDF files up to 50MB. Files above 5MB are uploaded directly to a secure CDN to bypass serverless function limits — so large files are fully supported.</p>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>How much can I reduce a PDF's file size?</h3>
+        <p>Scans and image-heavy PDFs often shrink by 70 to 90%. A PDF of mostly typed text is usually small already and may not shrink; if it would grow, you get the original back.</p>
+        <h3>Why is my PDF file so large?</h3>
+        <p>Almost always images: full-resolution photos or scanned pages. One 300 dpi scan of an A4 page can be 1 to 2MB on its own.</p>
+        <h3>Does reducing PDF file size affect quality?</h3>
+        <p>Only for images: Low keeps them close to the original and High is tuned for screens. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
+        <h3>Is it safe to reduce a PDF's size online?</h3>
+        <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+        <h3>What is the largest PDF I can reduce?</h3>
+        <p>Up to 50MB per file. For bigger files, split the PDF first and compress each part.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to reduce your PDF file size?</p>

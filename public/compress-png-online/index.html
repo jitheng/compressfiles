@@ -56,7 +56,7 @@
         "name": "Does compressing a PNG remove the transparent background?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. CompressFiles converts PNG to JPEG for compression, and JPEG does not support transparency. Any transparent areas in your PNG will become white in the output. If you need to keep transparency, this tool is best suited for PNG images without transparent areas."
+          "text": "Yes. The output is a JPG, which can't store transparency, so transparent areas become white. Keep logos and icons that need a clear background as PNG."
         }
       },
       {
@@ -64,15 +64,31 @@
         "name": "Is compressing a PNG online safe?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "CompressFiles compresses your PNG entirely in your browser using the Canvas API. Your image is never uploaded to any server — it never leaves your device."
+          "text": "Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device."
         }
       },
       {
         "@type": "Question",
-        "name": "Why is my compressed PNG larger than the original?",
+        "name": "Why is my compressed PNG now a JPG?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "This can happen with PNG files that are already highly optimised or contain flat colours (e.g. logos, illustrations). In this case, CompressFiles automatically uses the original file instead of the compressed version, so you never get a larger output than the input."
+          "text": "Saving as JPG is what makes the big size cut. PNG stores every pixel exactly, which is why photos and screenshots saved as PNG are so large."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why didn't my PNG get smaller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Flat-colour graphics such as logos are already efficient as PNG. If the JPG would be bigger, the tool gives you the original back."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which PNGs compress best?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Photos and screenshots saved as PNG often shrink by 80% or more. Simple graphics with a few flat colours shrink least."
         }
       }
     ]
@@ -115,6 +131,7 @@
     .tip strong { color: #92400e; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -168,6 +185,20 @@
         <li><strong>Less effective for:</strong> Logos, icons, flat-colour illustrations (these are already small as PNG)</li>
         <li><strong>Not suitable if:</strong> You need to preserve a transparent background</li>
       </ul>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Does compressing a PNG remove the transparent background?</h3>
+        <p>Yes. The output is a JPG, which can't store transparency, so transparent areas become white. Keep logos and icons that need a clear background as PNG.</p>
+        <h3>Is compressing a PNG online safe?</h3>
+        <p>Images are compressed inside your browser and never uploaded, so the photo doesn't leave your device.</p>
+        <h3>Why is my compressed PNG now a JPG?</h3>
+        <p>Saving as JPG is what makes the big size cut. PNG stores every pixel exactly, which is why photos and screenshots saved as PNG are so large.</p>
+        <h3>Why didn't my PNG get smaller?</h3>
+        <p>Flat-colour graphics such as logos are already efficient as PNG. If the JPG would be bigger, the tool gives you the original back.</p>
+        <h3>Which PNGs compress best?</h3>
+        <p>Photos and screenshots saved as PNG often shrink by 80% or more. Simple graphics with a few flat colours shrink least.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to compress your PNG?</p>

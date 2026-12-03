@@ -52,26 +52,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Which compression level preserves quality best?",
+        "name": "Which compression level keeps the best PDF quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low compression preserves near-original quality — ideal for documents that will be printed or professionally reviewed. Medium compression gives a balanced reduction with no visible quality loss for screen viewing and email sharing."
+          "text": "Low. It keeps pages close to the original and is the one to use for anything you'll print or have reviewed closely."
         }
       },
       {
         "@type": "Question",
-        "name": "Does PDF compression affect text quality?",
+        "name": "Does compressing a PDF affect text quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Never. Text, fonts, and vector graphics are not re-encoded during compression. Only embedded raster images (photographs, scanned content) are re-compressed. Text stays perfectly sharp at any zoom level regardless of compression level."
+          "text": "No. Text and vector graphics such as logos and charts aren't changed at any level. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the difference between Low, Medium, and High compression?",
+        "name": "Which level should I use for a CV or contract?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Low compression re-encodes images at 85% JPEG quality — near-original, ideal for print. Medium uses 60% quality — balanced, great for email and sharing. High uses 35% quality — maximum size reduction, some image quality loss, best for portals and archiving."
+          "text": "Low or Medium. Don't compress a digitally signed contract, because any change to the file invalidates the signature; send the signed original instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I check the quality before I use the compressed PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the downloaded file and zoom in on small print. If it isn't sharp enough, compress the original again at a lower level."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Low, Medium and High compression?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On image-heavy PDFs, Low makes the file about 70% smaller with near-original quality, Medium about 85% smaller for email and sharing, and High about 90% smaller for strict upload limits."
         }
       }
     ]
@@ -116,6 +132,7 @@
     td { padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; color: #475569; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -176,20 +193,26 @@
         <li><strong>Text and fonts</strong> — never modified; stays perfectly sharp at any zoom level</li>
         <li><strong>Vector graphics</strong> — logos, charts, and diagrams remain crisp</li>
         <li><strong>Form fields</strong> — all interactive elements preserved</li>
-        <li><strong>Digital signatures</strong> — document integrity maintained</li>
+        <li><strong>Digital signatures</strong> — any change to a signed file invalidates the signature, so send signed PDFs uncompressed</li>
         <li><strong>Bookmarks and links</strong> — document structure unchanged</li>
       </ul>
 
       <h2>Which level should I choose?</h2>
       <p>For documents where quality is critical — CVs, contracts, medical records, print-ready files — choose <strong>Low</strong>. For everyday sharing via email or Slack, <strong>Medium</strong> hits the sweet spot between size and quality. Only use <strong>High</strong> when you have a strict file size target and can accept some image softening.</p>
 
-      <h2>Frequently asked questions</h2>
-      <h3>Does compression affect text quality?</h3>
-      <p>Never. Text, fonts, and vector graphics are not re-encoded. Only embedded raster images are processed. Your document text stays perfectly legible at any zoom level regardless of compression level chosen.</p>
-      <h3>Which level should I use for a CV or contract?</h3>
-      <p>Medium compression is ideal for CVs, contracts, and professional documents. It significantly reduces file size while keeping all text crisp and any photos at good quality. If the document contains no photographs, even High compression won't visibly affect quality.</p>
-      <h3>Can I preview the quality before downloading?</h3>
-      <p>The download is immediate after compression. If you're unsure, start with Medium and try High only if the result is still too large. Most documents look identical on-screen with Medium compression.</p>
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>Which compression level keeps the best PDF quality?</h3>
+        <p>Low. It keeps pages close to the original and is the one to use for anything you'll print or have reviewed closely.</p>
+        <h3>Does compressing a PDF affect text quality?</h3>
+        <p>No. Text and vector graphics such as logos and charts aren't changed at any level. Only the images inside the PDF are made smaller. Text stays sharp and searchable, and links, form fields and bookmarks keep working. A digital signature stops being valid after any change to the file, so send signed PDFs uncompressed.</p>
+        <h3>Which level should I use for a CV or contract?</h3>
+        <p>Low or Medium. Don't compress a digitally signed contract, because any change to the file invalidates the signature; send the signed original instead.</p>
+        <h3>Can I check the quality before I use the compressed PDF?</h3>
+        <p>Open the downloaded file and zoom in on small print. If it isn't sharp enough, compress the original again at a lower level.</p>
+        <h3>What is the difference between Low, Medium and High compression?</h3>
+        <p>On image-heavy PDFs, Low makes the file about 70% smaller with near-original quality, Medium about 85% smaller for email and sharing, and High about 90% smaller for strict upload limits.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Compress your PDF while keeping quality — free, instant, no account needed.</p>

@@ -52,10 +52,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Which files compress to under 500KB?",
+        "name": "How do I get a PDF under 500KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most scanned documents, CVs, and presentation exports compress well below 500KB with High compression. Files that are mostly text such as reports and contracts are already small and will compress even further."
+          "text": "Choose 500 KB in the target size menu, add your PDF and press Compress. The tool uses High compression and shows whether the file fits under 500KB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which PDFs compress well below 500KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scans, photos and image-heavy PDFs of a few pages usually do. A PDF that is mostly typed text is often already small and may not shrink further; if compressing would make it bigger, you get the original back unchanged."
         }
       },
       {
@@ -63,15 +71,23 @@
         "name": "What if the result is still over 500KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If High compression still produces a file over 500KB, the PDF likely contains many large photographs. Try splitting the PDF into multiple smaller files, rescanning at 150 DPI instead of 300 DPI, or removing unnecessary pages before compressing."
+          "text": "Upload only the pages the form asks for, split the PDF into parts, or rescan the document at a lower resolution and compress again."
         }
       },
       {
         "@type": "Question",
-        "name": "Is the compressed PDF safe to share?",
+        "name": "Can I print a PDF compressed to under 500KB?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Files are processed in memory on a secure server and deleted immediately after download. No file data is retained, logged, or shared with third parties."
+          "text": "Text prints sharp at any level. Photos and scanned pages at High are tuned for screens, so for anything you'll print, use Low and check whether it still meets the limit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a PDF compressed under 500KB safe to share?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It's a standard PDF that opens in any reader. Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy."
         }
       }
     ]
@@ -112,6 +128,7 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
 <body>
@@ -153,7 +170,7 @@
       </ol>
 
       <h2>Which files compress to under 500KB?</h2>
-      <p>Most scanned documents, CVs, and presentation exports compress well below 500KB with High compression. Files that are mostly text (reports, contracts) are already small and will compress even further. Files with many full-resolution photographs may stay above 500KB — in that case, consider splitting the PDF into sections.</p>
+      <p>Most scanned documents, CVs, and presentation exports compress well below 500KB with High compression. Files that are mostly typed text (reports, contracts) are usually small already and may not shrink further. Files with many full-resolution photographs may stay above 500KB — in that case, consider splitting the PDF into sections.</p>
 
       <h2>Common use cases for PDFs under 500KB</h2>
       <ul>
@@ -174,6 +191,20 @@
 
       <h2>Is the compressed PDF safe to share?</h2>
       <p>Yes. Files are processed in memory on a secure server and deleted immediately after download. No file data is retained, logged, or shared with third parties.</p>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>How do I get a PDF under 500KB?</h3>
+        <p>Choose 500 KB in the target size menu, add your PDF and press Compress. The tool uses High compression and shows whether the file fits under 500KB.</p>
+        <h3>Which PDFs compress well below 500KB?</h3>
+        <p>Scans, photos and image-heavy PDFs of a few pages usually do. A PDF that is mostly typed text is often already small and may not shrink further; if compressing would make it bigger, you get the original back unchanged.</p>
+        <h3>What if the result is still over 500KB?</h3>
+        <p>Upload only the pages the form asks for, split the PDF into parts, or rescan the document at a lower resolution and compress again.</p>
+        <h3>Can I print a PDF compressed to under 500KB?</h3>
+        <p>Text prints sharp at any level. Photos and scanned pages at High are tuned for screens, so for anything you'll print, use Low and check whether it still meets the limit.</p>
+        <h3>Is a PDF compressed under 500KB safe to share?</h3>
+        <p>Yes. It's a standard PDF that opens in any reader. Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
+      </section>
 
       <div class="cta-box" style="margin-top:3rem">
         <p>Ready to reduce your PDF to under 500KB?</p>
