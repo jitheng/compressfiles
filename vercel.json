@@ -13,6 +13,8 @@
     }
   },
   "routes": [
+    { "src": "/compress-pdf-under-500kb/?", "status": 301, "headers": { "Location": "/reduce-pdf-file-size/" } },
+    { "src": "/compress-pdf-under-2mb/?", "status": 301, "headers": { "Location": "/reduce-pdf-file-size/" } },
     { "handle": "filesystem" },
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/index.html" }

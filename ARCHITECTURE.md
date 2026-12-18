@@ -79,9 +79,7 @@ PDF Compressor/
 │   ├── robots.txt                        ← Sitemap: https://compressfiles.online/sitemap.xml
 │   ├── sitemap.xml                       ← 6 URLs (homepage + 5 SEO pages)
 │   ├── compress-pdf-under-1mb/index.html
-│   ├── compress-pdf-under-500kb/index.html
 │   ├── compress-pdf-for-job-application/index.html
-│   ├── compress-pdf-under-2mb/index.html
 │   └── compress-pdf-for-email/index.html
 ├── index.html             ← GA4 snippet, SoftwareApplication + FAQPage schema, OG, canonical
 ├── package.json
@@ -202,9 +200,7 @@ Each is a standalone HTML file served directly by Vercel (before SPA catch-all):
 | URL | Priority | Schema |
 |-----|----------|--------|
 | `/compress-pdf-under-1mb/` | 0.9 | HowTo |
-| `/compress-pdf-under-500kb/` | 0.9 | HowTo |
 | `/compress-pdf-for-job-application/` | 0.8 | HowTo |
-| `/compress-pdf-under-2mb/` | 0.8 | HowTo |
 | `/compress-pdf-for-email/` | 0.8 | HowTo |
 
 Each page has: HowTo schema, GA4 snippet, OG tags, canonical URL, breadcrumb, back-links to homepage.
