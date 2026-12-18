@@ -89,6 +89,22 @@
           "@type": "Answer",
           "text": "Up to 50MB per file. For bigger files, split the PDF first and compress each part."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get a PDF under 500KB or 2MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose Under 500 KB or Under 2 MB in the Target size menu, add your PDF and press Compress. The tool uses High for 500KB and Medium for 2MB, and shows whether the file fits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which PDFs won't fit under a size limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PDFs with many full-resolution photos may stay above a small limit even at High. Upload only the pages you need, split the file, or rescan at a lower resolution."
+        }
       }
     ]
   }
@@ -129,6 +145,9 @@
     .breadcrumb a { color: #64748b; }
     footer { border-top: 1px solid #e2e8f0; background: #fff; padding: 1rem 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     @media (max-width: 600px) { h1 { font-size: 1.5rem; } }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; color: #475569; }
+    th { background: #f1f5f9; color: #1e293b; }
     .faq h3 { font-size: 1rem; font-weight: 600; color: #1e293b; margin: 1.25rem 0 0.5rem; }
   </style>
 </head>
@@ -194,6 +213,26 @@
       <h2>How much can file size be reduced?</h2>
       <p>It depends on the content. Image-heavy PDFs (scanned documents, brochures, presentations) typically compress by 80–90%. Text-only documents (reports, contracts) are usually small already and may not shrink; if compressing would make one bigger, you get the original back. A 20MB scanned document can routinely compress to under 2MB.</p>
 
+      <h2 id="size-limits">Compress a PDF to a size limit</h2>
+      <p>Forms and portals often cap uploads at a set size. Choose that size in the tool's <strong>Target size</strong> menu: it picks the compression level for you and shows whether your file fits.</p>
+      <table>
+        <thead>
+          <tr><th>Limit</th><th>Where you'll see it</th><th>Level the tool uses</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/compress-pdf-to-200kb/">200 KB</a></td><td>Exam and government portals, scanned ID uploads</td><td>High</td></tr>
+          <tr><td>500 KB</td><td>Visa and permit forms, university admissions and HR systems</td><td>High</td></tr>
+          <tr><td><a href="/compress-pdf-under-1mb/">1 MB</a></td><td>Job portals and most online application forms</td><td>High</td></tr>
+          <tr><td>2 MB</td><td>Client portals, CRMs and sharing over chat apps or mobile data</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+      <h3>If the file is still over the limit</h3>
+      <ul>
+        <li>Upload only the pages the form asks for, or split the PDF into parts and compress each one</li>
+        <li>Rescan the document at 150 DPI instead of 300 DPI, then compress again</li>
+        <li>For a file you'll print, start with Low and check whether it still fits</li>
+      </ul>
+
       <section class="faq" id="faq">
         <h2>Frequently asked questions</h2>
         <h3>How much can I reduce a PDF's file size?</h3>
@@ -206,6 +245,10 @@
         <p>Your PDF is sent over an encrypted connection to temporary storage, compressed on our server, and deleted as soon as compression finishes. We don't keep a copy.</p>
         <h3>What is the largest PDF I can reduce?</h3>
         <p>Up to 50MB per file. For bigger files, split the PDF first and compress each part.</p>
+        <h3>How do I get a PDF under 500KB or 2MB?</h3>
+        <p>Choose Under 500 KB or Under 2 MB in the Target size menu, add your PDF and press Compress. The tool uses High for 500KB and Medium for 2MB, and shows whether the file fits.</p>
+        <h3>Which PDFs won't fit under a size limit?</h3>
+        <p>PDFs with many full-resolution photos may stay above a small limit even at High. Upload only the pages you need, split the file, or rescan at a lower resolution.</p>
       </section>
 
       <div class="cta-box" style="margin-top:3rem">
@@ -217,7 +260,7 @@
         <h2>Related guides</h2>
         <ul>
           <li><a href="/compress-pdf-under-1mb/">Compress PDF under 1MB</a></li>
-          <li><a href="/compress-pdf-under-500kb/">Compress PDF under 500KB</a></li>
+          <li><a href="/compress-pdf-for-job-application/">Compress PDF for job applications</a></li>
           <li><a href="/compress-pdf-to-200kb/">Compress PDF to 200KB</a></li>
           <li><a href="/compress-pdf-without-losing-quality/">Compress PDF without losing quality</a></li>
           <li><a href="/compress-pdf-for-email/">Compress PDF for email attachments</a></li>
