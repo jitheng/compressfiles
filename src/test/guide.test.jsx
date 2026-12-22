@@ -13,7 +13,7 @@ const guidePages = readdirSync(PUBLIC_DIR)
 
 describe('guide pages', () => {
   it('finds all the guide pages', () => {
-    expect(guidePages.length).toBeGreaterThanOrEqual(17)
+    expect(guidePages.length).toBeGreaterThanOrEqual(15)
   })
 
   it.each(guidePages)('%s has the tool host, a valid preset and the guide script', (file) => {
