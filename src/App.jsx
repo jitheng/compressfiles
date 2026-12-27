@@ -133,7 +133,13 @@ export default function App() {
             <li><a className="text-indigo-600 hover:underline" href="/compress-pdf-for-job-application/">Compress PDF for job applications</a></li>
             <li><a className="text-indigo-600 hover:underline" href="/compress-pdf-on-iphone/">Compress PDF on iPhone</a></li>
             <li><a className="text-indigo-600 hover:underline" href="/compress-pdf-without-losing-quality/">Compress PDF without losing quality</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/reduce-pdf-file-size/">Reduce PDF file size</a></li>
             <li><a className="text-indigo-600 hover:underline" href="/compress-image-online/">Compress images online</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/compress-image-for-email/">Compress photos for email</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/reduce-image-file-size/">Reduce image file size</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/compress-image-without-losing-quality/">Compress image without losing quality</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/compress-jpg-online/">Compress JPG online</a></li>
+            <li><a className="text-indigo-600 hover:underline" href="/compress-image-on-iphone/">Compress image on iPhone</a></li>
           </ul>
         </section>
       </main>
